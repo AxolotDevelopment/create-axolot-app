@@ -1,0 +1,243 @@
+---
+/**
+ * BLOQUE · FRONTEND · Parallax Storytelling
+ * Scroll-triggered reveal de casos de uso — estilo Apple Vision Pro.
+ */
+
+const useCases = [
+  {
+    tag: 'Caso 01',
+    title: 'Landing para\nagencia creativa.',
+    description: 'Hero animado, portfolio de proyectos, formulario de contacto conectado al CMS. Listo en horas.',
+    stat: '2h',
+    statLabel: 'para lanzar',
+    visual: 0,
+  },
+  {
+    tag: 'Caso 02',
+    title: 'Tienda online\nminimalista.',
+    description: 'Catálogo dinámico desde la API, carrito, checkout. Diseño premium que convierte.',
+    stat: '99',
+    statLabel: 'Lighthouse score',
+    visual: 1,
+  },
+  {
+    tag: 'Caso 03',
+    title: 'Blog con\nIA integrada.',
+    description: 'Posts generados con IA, SEO automático, imágenes optimizadas. Contenido que posiciona.',
+    stat: '3×',
+    statLabel: 'más tráfico orgánico',
+    visual: 2,
+  },
+  {
+    tag: 'Caso 04',
+    title: 'App web\ncompleja.',
+    description: 'Dashboard, autenticación, módulos a medida. La base técnica ya está construida.',
+    stat: '∞',
+    statLabel: 'posibilidades',
+    visual: 3,
+  },
+];
+---
+
+<!-- IMPORTANT: No overflow-hidden on this section — it breaks position:sticky -->
+<section id="parallax-story" class="relative bg-transparent">
+
+  <!-- Section header — padding normal -->
+  <div class="max-w-7xl mx-auto px-8 lg:px-16 pt-24 pb-16">
+    <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/[0.03] rounded-full border border-black/[0.06] mb-6">
+      <span class="w-1.5 h-1.5 rounded-full" style="background-color: #FF5A6E;"></span>
+      <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Frontend · Scroll Stories</span>
+    </div>
+    <h2 class="text-5xl lg:text-6xl font-black tracking-tighter leading-[0.9] text-gray-950">
+      Construye<br/>lo que imagines.
+    </h2>
+  </div>
+
+  <!-- Tall scroll zone: 4 "pages" of scroll -->
+  <div class="story-scroll-zone relative" style="height: 320vh;">
+
+    <!-- Sticky inner panel -->
+    <div class="story-sticky sticky top-0 h-screen flex flex-col justify-center">
+      <div class="max-w-7xl mx-auto px-8 lg:px-16 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- LEFT: Text panels -->
+        <div class="relative h-72">
+          {useCases.map((uc, i) => (
+            <div
+              class="story-panel absolute inset-0 flex flex-col justify-center space-y-6"
+              data-panel={i}
+            >
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-gray-400">{uc.tag}</span>
+              <h3 class="text-4xl lg:text-5xl font-black tracking-tighter leading-[0.9] text-gray-950 whitespace-pre-line">
+                {uc.title}
+              </h3>
+              <p class="text-base text-gray-400 font-medium leading-relaxed max-w-sm">
+                {uc.description}
+              </p>
+              <div class="flex items-baseline gap-2">
+                <span class="text-5xl font-black tracking-tighter" style="color: #FF5A6E;">{uc.stat}</span>
+                <span class="text-sm font-bold text-gray-400">{uc.statLabel}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- RIGHT: Visual panels -->
+        <div class="relative h-[420px]">
+
+          <!-- Visual 0: Agency -->
+          <div class="story-visual absolute inset-0 rounded-[2.5rem] bg-white border border-black/[0.06] shadow-xl overflow-hidden" data-visual="0">
+            <div class="h-10 bg-gray-50 border-b border-gray-100 flex items-center px-5 gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-gray-200"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-gray-200"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-gray-200"></span>
+              <div class="flex-1 mx-4 h-5 bg-gray-100 rounded-full"></div>
+            </div>
+            <div class="p-8 space-y-4">
+              <div class="h-24 bg-gray-950 rounded-2xl flex items-center px-8">
+                <div class="space-y-2"><div class="h-2 w-32 bg-white/20 rounded-full"></div><div class="h-4 w-48 bg-white/60 rounded-full"></div></div>
+              </div>
+              <div class="grid grid-cols-3 gap-3">{[1,2,3].map(() => <div class="aspect-square bg-gray-100 rounded-2xl"></div>)}</div>
+              <div class="h-10 w-32 rounded-full" style="background-color: #FF5A6E; opacity: 0.85;"></div>
+            </div>
+          </div>
+
+          <!-- Visual 1: Shop -->
+          <div class="story-visual absolute inset-0 rounded-[2.5rem] bg-white border border-black/[0.06] shadow-xl overflow-hidden" data-visual="1">
+            <div class="p-8 space-y-5">
+              <div class="grid grid-cols-2 gap-4">
+                {[1,2].map(() => (
+                  <div class="space-y-3">
+                    <div class="aspect-square bg-gray-100 rounded-2xl"></div>
+                    <div class="h-2 w-20 bg-gray-200 rounded-full"></div>
+                    <div class="h-4 w-14 bg-gray-900 rounded-full"></div>
+                  </div>
+                ))}
+              </div>
+              <div class="h-12 rounded-2xl" style="background-color: #FF5A6E; opacity: 0.85;"></div>
+            </div>
+          </div>
+
+          <!-- Visual 2: Blog -->
+          <div class="story-visual absolute inset-0 rounded-[2.5rem] bg-white border border-black/[0.06] shadow-xl overflow-hidden" data-visual="2">
+            <div class="p-8 space-y-5">
+              <div class="h-32 bg-gray-950 rounded-2xl flex items-end p-5">
+                <div class="space-y-1.5"><div class="h-1.5 w-24 bg-white/30 rounded-full"></div><div class="h-3 w-40 bg-white/80 rounded-full"></div></div>
+              </div>
+              {[1,2].map(() => (
+                <div class="flex gap-4 items-start">
+                  <div class="w-16 h-14 bg-gray-100 rounded-xl flex-shrink-0"></div>
+                  <div class="space-y-1.5 pt-1">
+                    <div class="h-2 w-12 bg-gray-200 rounded-full"></div>
+                    <div class="h-3 w-36 bg-gray-300 rounded-full"></div>
+                    <div class="h-2 w-28 bg-gray-100 rounded-full"></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Visual 3: App -->
+          <div class="story-visual absolute inset-0 rounded-[2.5rem] bg-gray-950 border border-white/10 shadow-xl overflow-hidden" data-visual="3">
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="h-3 w-20 bg-white/20 rounded-full"></div>
+                <div class="w-8 h-8 rounded-full bg-white/10"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                {[0,1,2,3].map(i => (
+                  <div class="h-20 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-xl" style={`background-color: #FF5A6E; opacity: ${[0.4, 0.1, 0.2, 0.06][i]};`}></div>
+                  </div>
+                ))}
+              </div>
+              <div class="h-16 rounded-2xl bg-white/[0.04] border border-white/[0.06]"></div>
+              <div class="h-8 rounded-full" style="background-color: #FF5A6E; opacity: 0.7;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress dots -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2">
+        {useCases.map((_, i) => (
+          <div class="story-dot h-1.5 rounded-full transition-all duration-500 bg-gray-300" data-dot={i}></div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom padding after scroll zone -->
+  <div class="pb-12"></div>
+
+</section>
+
+<style>
+  .story-panel {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .story-panel.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .story-visual {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .story-visual.is-active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  .story-dot {
+    width: 6px;
+    transition: width 0.4s ease, background-color 0.4s ease;
+  }
+  .story-dot.is-active {
+    width: 24px;
+    background-color: #FF5A6E !important;
+  }
+</style>
+
+<script>
+  const zone = document.querySelector('.story-scroll-zone') as HTMLElement;
+  const panels = document.querySelectorAll('.story-panel');
+  const visuals = document.querySelectorAll('.story-visual');
+  const dots = document.querySelectorAll('.story-dot');
+
+  let current = -1;
+
+  function activate(index: number) {
+    if (index === current) return;
+    current = index;
+
+    panels.forEach((el, i) => el.classList.toggle('is-active', i === index));
+    visuals.forEach((el, i) => el.classList.toggle('is-active', i === index));
+    dots.forEach((el, i) => el.classList.toggle('is-active', i === index));
+  }
+
+  // Init first slide immediately
+  activate(0);
+
+  function onScroll() {
+    if (!zone) return;
+    const rect = zone.getBoundingClientRect();
+    const scrolledIn = -rect.top; // px scrolled past the top of the zone
+    const scrollable = rect.height - window.innerHeight;
+
+    if (scrollable <= 0) return;
+
+    const progress = Math.max(0, Math.min(1, scrolledIn / scrollable));
+    const total = panels.length;
+    const idx = Math.min(Math.floor(progress * total), total - 1);
+    activate(idx);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // run once on load
+</script>

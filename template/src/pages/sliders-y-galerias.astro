@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/core/Nav.astro';
+import Footer from '../components/core/Footer.astro';
+
+// Galerías y Sliders (Demo Data)
+import BentoGallery from '../demo-data/galleries/BentoGallery.astro';
+import HorizontalCarousel from '../demo-data/galleries/HorizontalCarousel.astro';
+import LogoCloud from '../demo-data/galleries/LogoCloud.astro';
+import ComparisonSlider from '../demo-data/galleries/ComparisonSlider.astro';
+
+// Título de página para SEO
+const title = "Sliders y Galerías — Axolot Showroom";
+const description = "Explora los componentes de visualización premium de Axolot Agency. Sliders, bentos y galerías interactivas.";
+---
+
+<Layout title={title} description={description}>
+  <Nav />
+  
+  <main class="pt-32 bg-cream">
+    <!-- Hero de Sección -->
+    <section class="py-24 bg-cream" id="sliders-hero">
+      <div class="max-w-[1400px] mx-auto px-8 lg:px-16 text-center space-y-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/[0.03] rounded-full border border-black/[0.06]">
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: #FF5A6E;"></span>
+          <span class="text-xs font-bold text-gray-400 uppercase tracking-widest text-gray-500">Visual Components</span>
+        </div>
+        <h1 class="text-7xl lg:text-9xl font-black tracking-tighter text-gray-950 leading-none">
+          Sliders &<br/><span style="color: #FF5A6E;">Galerías.</span>
+        </h1>
+        <p class="text-xl text-gray-400 font-medium leading-relaxed max-w-2xl mx-auto">
+          Componentes diseñados para cautivar. Modularidad total, rendimiento extremo y una estética que define el estándar de la web moderna.
+        </p>
+      </div>
+    </section>
+
+    <div id="bento-gallery">
+      <BentoGallery />
+    </div>
+
+    <div id="pro-carousel">
+      <HorizontalCarousel />
+    </div>
+
+    <div id="brands-cloud">
+      <LogoCloud />
+    </div>
+
+    <div id="sync-slider">
+      <ComparisonSlider />
+    </div>
+
+    <!-- CTA Final -->
+    <section class="py-40 bg-cream">
+      <div class="max-w-[1400px] mx-auto px-8 lg:px-16">
+        <div class="bg-white rounded-[4rem] p-24 text-center space-y-12 border border-black/[0.03] shadow-luxury relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-[#FF5A6E]/5 blur-[100px] rounded-full -mr-32 -mt-32"></div>
+          
+          <h2 class="text-6xl lg:text-7xl font-black text-gray-950 tracking-tighter leading-none relative">
+            ¿Vemos el resto de la<br/><span style="color: #FF5A6E;">librería de bloques?</span>
+          </h2>
+          
+          <div class="flex flex-wrap justify-center gap-6 relative">
+            <a href="/" class="px-12 py-6 rounded-full bg-[#FF5A6E] text-white font-black text-sm hover:scale-105 transition-all shadow-xl shadow-[#FF5A6E]/20">
+              Volver al Inicio
+            </a>
+            <a href="/docs" class="px-12 py-6 rounded-full bg-black/5 text-gray-950 font-black text-sm hover:bg-black/10 transition-all border border-black/[0.05]">
+              Guía de Inicio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spacer Final -->
+    <div class="py-20 bg-cream"></div>
+  </main>
+
+  <Footer />
+</Layout>

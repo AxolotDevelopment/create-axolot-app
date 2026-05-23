@@ -1,0 +1,142 @@
+---
+/**
+ * ProductGrid.astro — Demo Block · Módulo Tienda
+ * 
+ * Carga los productos publicados de AxolotCMS vía SSR y los renderiza
+ * en un grid premium estilo Apple.
+ * 
+ * 🗑️ Para borrar: elimina este archivo y la carpeta demo-data/
+ */
+
+import { fetchFromCms, getMediaUrl } from '@axolot/sdk';
+
+const SITE_ID = import.meta.env.AXOLOT_SITE_ID;
+
+let products: any[] = [];
+try {
+  const json = await fetchFromCms(`/shop/${SITE_ID}/products`);
+  if (json) {
+    products = (json.data || json).slice(0, 3);
+  }
+} catch (e) {
+  console.error('[ProductGrid] Error cargando productos:', e);
+}
+
+const formatPrice = (amount: number, currency = 'EUR') =>
+  new Intl.NumberFormat('es-ES', { style: 'currency', currency }).format(amount / 100);
+---
+
+<section id="tienda-api" class="py-32 bg-transparent">
+  <div class="max-w-[1400px] mx-auto px-8 lg:px-16">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-10">
+      <div class="space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/[0.03] rounded-full border border-black/[0.06]">
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: #FF5A6E;"></span>
+          <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Módulo · Tienda Online</span>
+        </div>
+        <h2 class="text-6xl lg:text-7xl font-black tracking-tighter text-gray-950 leading-[0.9]">
+          Tu catálogo,<br/><span style="color: #FF5A6E;">en vivo.</span>
+        </h2>
+      </div>
+      <div class="max-w-sm space-y-5">
+        <p class="text-lg text-gray-400 font-medium leading-relaxed">
+          Conecta el módulo Shop de AxolotCMS y tus productos aparecen aquí automáticamente. Sin código.
+        </p>
+        <a href="/shop" class="inline-flex items-center gap-2 text-sm font-bold text-gray-950 hover:opacity-60 transition-opacity group">
+          Ver catálogo completo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform duration-200"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    {products.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {products.map((product: any, i: number) => {
+          const hasSale = product.salePrice && product.salePrice < product.price;
+          return (
+            <article class="group relative flex flex-col overflow-hidden rounded-[3rem] bg-white border border-black/[0.05] hover:shadow-2xl hover:shadow-black/[0.06] hover:-translate-y-1 transition-all duration-500">
+
+              <!-- Image -->
+              <div class="aspect-[3/2] overflow-hidden bg-gray-50 relative">
+                {product.image || product.featuredImage ? (
+                  <img
+                    src={getMediaUrl(product.image || product.featuredImage)}
+                    alt={product.name}
+                    loading="lazy"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <div class="w-full h-full flex items-center justify-center text-gray-200">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  </div>
+                )}
+
+                <!-- Badges -->
+                {i === 0 && !hasSale && (
+                  <div class="absolute top-5 left-5">
+                    <span class="px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white" style="background-color: #FF5A6E;">
+                      Destacado
+                    </span>
+                  </div>
+                )}
+                {hasSale && (
+                  <div class="absolute top-5 left-5">
+                    <span class="px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white bg-gray-950">
+                      Oferta
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <!-- Body -->
+              <div class="flex flex-1 flex-col p-8">
+                <div class="flex-1 space-y-2">
+                  <h3 class="text-2xl font-black text-gray-950 tracking-tight leading-tight group-hover:opacity-70 transition-opacity">
+                    {product.name}
+                  </h3>
+                  <p class="text-gray-400 text-sm font-medium leading-relaxed line-clamp-2">
+                    {product.shortDescription || product.description}
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between mt-8">
+                  <div class="flex flex-col">
+                    {hasSale ? (
+                      <>
+                        <span class="text-xs text-gray-300 line-through">{formatPrice(product.price, product.currency)}</span>
+                        <span class="text-3xl font-black text-gray-950">{formatPrice(product.salePrice, product.currency)}</span>
+                      </>
+                    ) : (
+                      <span class="text-3xl font-black text-gray-950">{formatPrice(product.price, product.currency || 'EUR')}</span>
+                    )}
+                  </div>
+
+                  <button
+                    class="w-14 h-14 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 active:scale-95"
+                    style="background-color: #FF5A6E;"
+                    aria-label={`Añadir ${product.name} al carrito`}
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    ) : (
+      <!-- Empty state -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[1,2,3].map(() => (
+          <div class="h-96 bg-white rounded-[3rem] border border-black/[0.05] flex flex-col items-center justify-center gap-4 text-gray-200 animate-pulse">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <p class="text-sm font-medium text-gray-300">Añade productos en el panel</p>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

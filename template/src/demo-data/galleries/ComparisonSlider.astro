@@ -1,0 +1,85 @@
+---
+/**
+ *  Comparison Slider — Before & After
+ * Slider interactivo ultra-estable para comparar dos estados.
+ */
+---
+
+<section class="py-32 bg-cream" id="sync-slider">
+  <div class="max-w-[1400px] mx-auto px-8 lg:px-16">
+    
+    <div class="space-y-12">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/[0.03] rounded-full border border-black/[0.06] mb-6">
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: #FF5A6E;"></span>
+          <span class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Visual Sync</span>
+        </div>
+        <h2 class="text-6xl font-black tracking-tighter text-gray-950 leading-[0.9] mb-6">
+          Antes y <span style="color: #FF5A6E;">después.</span>
+        </h2>
+        <p class="text-xl text-gray-400 font-medium leading-relaxed">
+          Compara la precisión de cada detalle deslizando el controlador central.
+        </p>
+      </div>
+
+      <div class="relative w-full aspect-[21/9] rounded-[3rem] overflow-hidden border border-black/[0.05] shadow-luxury cursor-col-resize select-none group" id="comp-container">
+        <!-- After Image -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center"></div>
+        
+        <!-- Before Image (Clipped) -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center" id="comp-before" style="width: 50%;"></div>
+
+        <!-- Handle -->
+        <div class="absolute top-0 bottom-0 left-1/2 w-1 bg-white shadow-2xl flex items-center justify-center -translate-x-1/2 z-20" id="comp-handle">
+          <div class="w-12 h-12 rounded-full bg-white shadow-2xl flex items-center justify-center gap-1 border border-black/[0.05] transition-transform group-hover:scale-110">
+            <div class="w-1 h-4 rounded-full bg-gray-200"></div>
+            <div class="w-1 h-4 rounded-full bg-gray-200"></div>
+          </div>
+        </div>
+
+        <!-- Labels -->
+        <div class="absolute bottom-10 left-10 px-5 py-2.5 bg-black/30 backdrop-blur-xl rounded-full text-[10px] font-black uppercase tracking-widest text-white border border-white/10 z-10">Wireframe</div>
+        <div class="absolute bottom-10 right-10 px-5 py-2.5 bg-[#FF5A6E] rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-xl shadow-[#FF5A6E]/30 z-10">Final UI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupSlider() {
+    const container = document.getElementById('comp-container');
+    const before = document.getElementById('comp-before');
+    const handle = document.getElementById('comp-handle');
+
+    if (!container || !before || !handle) return;
+
+    let isResizing = false;
+
+    const onMove = (e: any) => {
+      if (!isResizing) return;
+      
+      const rect = container.getBoundingClientRect();
+      const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+      
+      let pos = (x / rect.width) * 100;
+      pos = Math.max(0, Math.min(100, pos));
+      
+      before.style.width = `${pos}%`;
+      handle.style.left = `${pos}%`;
+    };
+
+    const startResizing = () => isResizing = true;
+    const stopResizing = () => isResizing = false;
+
+    container.addEventListener('mousedown', startResizing);
+    window.addEventListener('mouseup', stopResizing);
+    window.addEventListener('mousemove', onMove);
+
+    container.addEventListener('touchstart', startResizing);
+    window.addEventListener('touchend', stopResizing);
+    window.addEventListener('touchmove', onMove);
+  }
+
+  setupSlider();
+  document.addEventListener('astro:after-swap', setupSlider);
+</script>

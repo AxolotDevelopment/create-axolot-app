@@ -1,0 +1,39 @@
+{
+  "name": "create-axolot-app",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Scaffold a new Astro project connected to Axolot CMS",
+  "bin": {
+    "create-axolot-app": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "template"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "astro",
+    "cms",
+    "axolot",
+    "create-app",
+    "scaffold",
+    "generator"
+  ],
+  "author": "Axolot Development",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AxolotDevelopment/create-axolot-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AxolotDevelopment/create-axolot-app/issues"
+  },
+  "homepage": "https://github.com/AxolotDevelopment/create-axolot-app#readme",
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "@types/node": "^22.15.3"
+  }
+}

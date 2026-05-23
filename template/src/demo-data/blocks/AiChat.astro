@@ -1,0 +1,204 @@
+---
+/**
+ * BLOQUE · IA · Chat on-site
+ * Demo de chatbot inteligente conectado al contenido del negocio.
+ * En producción: conectar endpoint al modelo LLM configurado en AxolotCMS.
+ */
+
+const exampleMessages = [
+  { role: 'user', text: '¿Qué servicios ofrecéis?' },
+  { role: 'ai', text: 'Ofrecemos diseño web, desarrollo Astro, integración con AxolotCMS y edición visual con IA. ¿Quieres que te explique alguno en detalle?' },
+  { role: 'user', text: '¿Cuánto tarda un proyecto?' },
+  { role: 'ai', text: 'Dependiendo del alcance, entre 1 y 4 semanas. Con el Starter Kit de Axolot, la primera versión puede estar online en 48 horas.' },
+];
+---
+
+<section class="py-32 bg-gray-950 overflow-hidden" id="ai-chat" data-slot="ai_chat">
+  <div class="max-w-7xl mx-auto px-8 lg:px-16 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+
+    <!-- ── LEFT: Copy ───────────────────────────────────────────── -->
+    <div class="space-y-8">
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/[0.06] rounded-full border border-white/[0.08]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#FF5A6E]"></span>
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Módulo · IA</span>
+      </div>
+
+      <h2 class="text-5xl lg:text-6xl font-black tracking-tighter leading-[0.9] text-white">
+        Tu web<br/>responde<br/><span style="color: #FF5A6E;">sola.</span>
+      </h2>
+
+      <p class="text-lg text-gray-400 font-medium leading-relaxed max-w-sm">
+        Un chat inteligente entrenado con el contenido de tu negocio. Responde preguntas, captura leads y cierra ventas — sin intervención humana.
+      </p>
+
+      <ul class="space-y-3">
+        {[
+          'Entrenado con tu contenido CMS automáticamente',
+          'Captura nombre y email antes de responder',
+          'Escala a humano cuando es necesario',
+        ].map(item => (
+          <li class="flex items-start gap-3 text-sm text-gray-400 font-medium">
+            <svg class="w-4 h-4 mt-0.5 flex-shrink-0" style="color: #FF5A6E;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- ── RIGHT: Chat Widget ────────────────────────────────────── -->
+    <div class="relative">
+      <!-- Glow behind widget -->
+      <div class="absolute -inset-8 opacity-30 pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(255,90,110,0.2) 0%, transparent 70%);"></div>
+
+      <div class="relative bg-[#111111] rounded-[2rem] border border-white/[0.08] overflow-hidden shadow-2xl">
+
+        <!-- Chat header -->
+        <div class="flex items-center gap-3 px-6 py-4 border-b border-white/[0.06]">
+          <div class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center" style="background: linear-gradient(135deg, #FF5A6E20, #FF5A6E10);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-white">Asistente IA</p>
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
+              <span class="text-xs text-gray-500 font-medium">Online · responde al instante</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="px-5 py-6 space-y-4 min-h-[280px]" id="chat-messages">
+          <!-- Initial AI message -->
+          <div class="flex gap-3 chat-msg" style="animation: msgIn 0.4s ease forwards;">
+            <div class="w-7 h-7 rounded-full bg-gray-800 flex-shrink-0 flex items-center justify-center text-xs" style="color: #FF5A6E;">✦</div>
+            <div class="bg-white/[0.06] rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]">
+              <p class="text-sm text-gray-200 font-medium">Hola, soy el asistente de este negocio. ¿En qué puedo ayudarte?</p>
+            </div>
+          </div>
+
+          {exampleMessages.map((msg, i) => (
+            <div
+              class={`flex gap-3 chat-msg ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}
+              style={`animation: msgIn 0.4s ease ${(i + 1) * 0.3 + 0.2}s both;`}
+            >
+              {msg.role === 'ai' && (
+                <div class="w-7 h-7 rounded-full bg-gray-800 flex-shrink-0 flex items-center justify-center text-xs" style="color: #FF5A6E;">✦</div>
+              )}
+              <div
+                class={`rounded-2xl px-4 py-3 max-w-[80%] ${
+                  msg.role === 'user'
+                    ? 'rounded-tr-sm text-white text-sm font-medium'
+                    : 'bg-white/[0.06] rounded-tl-sm text-gray-200 text-sm font-medium'
+                }`}
+                style={msg.role === 'user' ? 'background-color: #FF5A6E;' : ''}
+              >
+                <p>{msg.text}</p>
+              </div>
+            </div>
+          ))}
+
+          <!-- Typing indicator -->
+          <div class="flex gap-3 typing-indicator" style="animation: msgIn 0.4s ease 1.6s both;">
+            <div class="w-7 h-7 rounded-full bg-gray-800 flex-shrink-0 flex items-center justify-center text-xs" style="color: #FF5A6E;">✦</div>
+            <div class="bg-white/[0.06] rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 bg-gray-500 rounded-full typing-dot" style="animation: typingBounce 1.2s 0s infinite;"></span>
+              <span class="w-1.5 h-1.5 bg-gray-500 rounded-full typing-dot" style="animation: typingBounce 1.2s 0.2s infinite;"></span>
+              <span class="w-1.5 h-1.5 bg-gray-500 rounded-full typing-dot" style="animation: typingBounce 1.2s 0.4s infinite;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input -->
+        <div class="flex items-center gap-3 px-5 py-4 border-t border-white/[0.06]">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Escribe tu pregunta..."
+            class="flex-1 bg-white/[0.05] rounded-xl px-4 py-3 text-sm font-medium text-white placeholder-gray-600 border border-white/[0.06] focus:border-[#FF5A6E]/40 focus:outline-none transition-colors"
+          />
+          <button
+            id="chat-send"
+            class="w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-110 active:scale-95 flex-shrink-0"
+            style="background-color: #FF5A6E;"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-4px); }
+  }
+</style>
+
+<script>
+  // Minimal interactive demo for the chat widget
+  const input = document.getElementById('chat-input') as HTMLInputElement;
+  const sendBtn = document.getElementById('chat-send');
+  const messagesContainer = document.getElementById('chat-messages');
+
+  const demoReplies = [
+    'Claro, estaré encantado de ayudarte con eso. Dame un momento...',
+    'Esa es una excelente pregunta. Basándome en la información disponible...',
+    'Perfecto, te puedo dar más detalles sobre eso. ¿Tienes alguna preferencia específica?',
+    'Entendido. En AxolotCMS esto se configura directamente desde el panel de administración.',
+  ];
+
+  let replyIndex = 0;
+
+  function addMessage(text: string, role: 'user' | 'ai') {
+    if (!messagesContainer) return;
+
+    // Remove typing indicator before adding new messages
+    const typing = messagesContainer.querySelector('.typing-indicator');
+    if (typing) typing.remove();
+
+    const wrapper = document.createElement('div');
+    wrapper.className = `flex gap-3 ${role === 'user' ? 'flex-row-reverse' : ''}`;
+    wrapper.style.cssText = 'animation: msgIn 0.35s ease forwards;';
+
+    if (role === 'ai') {
+      wrapper.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-gray-800 flex-shrink-0 flex items-center justify-center text-xs" style="color: #FF5A6E;">✦</div>
+        <div class="bg-white/[0.06] rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]">
+          <p class="text-sm text-gray-200 font-medium">${text}</p>
+        </div>`;
+    } else {
+      wrapper.innerHTML = `
+        <div class="rounded-2xl rounded-tr-sm px-4 py-3 max-w-[80%] text-white text-sm font-medium" style="background-color: #FF5A6E;">
+          <p>${text}</p>
+        </div>`;
+    }
+
+    messagesContainer.appendChild(wrapper);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  function sendMessage() {
+    if (!input || !input.value.trim()) return;
+    const text = input.value.trim();
+    input.value = '';
+    addMessage(text, 'user');
+
+    setTimeout(() => {
+      const reply = demoReplies[replyIndex % demoReplies.length];
+      replyIndex++;
+      addMessage(reply, 'ai');
+    }, 900);
+  }
+
+  sendBtn?.addEventListener('click', sendMessage);
+  input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+</script>

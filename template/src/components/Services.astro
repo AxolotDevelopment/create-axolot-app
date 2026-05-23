@@ -1,0 +1,72 @@
+---
+/**
+ * SLOT: services
+ * Editable slots:
+ *   - services.title        (text)
+ *   - services.subtitle     (text)
+ *   - services.item.N.title (text)
+ *   - services.item.N.desc  (text)
+ *   - services.item.N.icon  (text — emoji or SVG URL)
+ */
+
+export interface Service {
+  icon?: string
+  title: string
+  description: string
+}
+
+export interface Props {
+  title?: string
+  subtitle?: string
+  services: Service[]
+  columns?: 2 | 3 | 4
+}
+
+const { title, subtitle, services, columns = 3 } = Astro.props
+
+const gridCols = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4' }[columns]
+---
+
+<section data-slot="services" class="py-24 px-6 lg:px-8" style="background-color: var(--color-bg);">
+  <div class="max-w-7xl mx-auto">
+    {(title || subtitle) && (
+      <div class="text-center mb-16 space-y-3">
+        {title && (
+          <h2 class="text-4xl font-bold tracking-tight" data-slot="services.title">
+            {title}
+          </h2>
+        )}
+        {subtitle && (
+          <p class="text-lg text-gray-500 max-w-2xl mx-auto" data-slot="services.subtitle">
+            {subtitle}
+          </p>
+        )}
+      </div>
+    )}
+
+    <div class:list={['grid gap-6 grid-cols-1', gridCols]}>
+      {services.map((service, i) => (
+        <div
+          data-slot={`services.item.${i}`}
+          class="group p-7 rounded-[calc(var(--radius)*2)] border transition-all duration-200 hover:shadow-lg hover:-translate-y-1"
+          style="border-color: rgba(0,0,0,0.08); background-color: var(--color-bg);"
+        >
+          {service.icon && (
+            <div
+              class="w-12 h-12 rounded-[var(--radius)] flex items-center justify-center text-2xl mb-5"
+              style="background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);"
+            >
+              {service.icon}
+            </div>
+          )}
+          <h3 class="text-lg font-semibold mb-2" data-slot={`services.item.${i}.title`}>
+            {service.title}
+          </h3>
+          <p class="text-gray-500 text-sm leading-relaxed" data-slot={`services.item.${i}.desc`}>
+            {service.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

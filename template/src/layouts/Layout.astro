@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { AxolotBridge } from '@axolot/sdk/components';
+
+/**
+ *  Axolot CMS Site Template — Base Layout
+ */
+export interface Props {
+  title: string
+  description?: string
+  ogImage?: string
+}
+
+const { title, description, ogImage } = Astro.props
+
+const siteId = import.meta.env.AXOLOT_SITE_ID;
+const apiUrl = import.meta.env.AXOLOT_API_URL || 'http://localhost:3001/api/v1';
+
+// In production/dev: fetch from API
+let tokens = {
+  primaryColor: '#FF5A6E',
+  secondaryColor: '#F5F5F7',
+  accentColor: '#AF52DE',
+  backgroundColor: '#FAF9F6',
+  textColor: '#111827',
+  fontFamily: 'Inter',
+  fontFamilyHeading: '',
+  borderRadius: '8px',
+};
+
+try {
+  if (siteId) {
+    const res = await fetch(`${apiUrl}/sites/${siteId}`);
+    const site = await res.json();
+    if (site?.designTokens) {
+      tokens = { ...tokens, ...site.designTokens };
+    }
+  }
+} catch (e) {
+  console.warn(' [Axolot] Failed to fetch design tokens, using defaults.', e);
+}
+
+const siteUrl = import.meta.env.SITE_URL ?? ''
+const siteName = import.meta.env.SITE_NAME ?? ''
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content="AxolotCMS" />
+
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:type" content="website" />
+    {siteUrl && <meta property="og:url" content={siteUrl} />}
+    {siteName && <meta property="og:site_name" content={siteName} />}
+
+    <!-- Canonical -->
+    {siteUrl && <link rel="canonical" href={siteUrl} />}
+
+    <!-- Google Fonts — loaded from design tokens -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href={`https://fonts.googleapis.com/css2?family=${tokens.fontFamily.replace(/ /g, '+')}:wght@300;400;500;600;700;800&${tokens.fontFamilyHeading ? `family=${tokens.fontFamilyHeading.replace(/ /g, '+')}:wght@400;600;700&` : ''}display=swap`}
+      rel="stylesheet"
+    />
+
+    <!-- Design tokens as CSS custom properties -->
+    <style define:vars={{
+      'color-primary': tokens.primaryColor,
+      'color-secondary': tokens.secondaryColor,
+      'color-accent': tokens.accentColor,
+      'color-bg': tokens.backgroundColor,
+      'color-text': tokens.textColor,
+      'font-body': `'${tokens.fontFamily}', -apple-system, sans-serif`,
+      'font-heading': tokens.fontFamilyHeading
+        ? `'${tokens.fontFamilyHeading}', '${tokens.fontFamily}', sans-serif`
+        : `'${tokens.fontFamily}', sans-serif`,
+      'radius': tokens.borderRadius,
+    }}>
+      :root {
+        --color-primary: var(--color-primary);
+        --color-secondary: var(--color-secondary);
+        --color-accent: var(--color-accent);
+        --color-bg: var(--color-bg);
+        --color-text: var(--color-text);
+        --font-body: var(--font-body);
+        --font-heading: var(--font-heading);
+        --radius: var(--radius);
+      }
+    </style>
+  </head>
+  <body class="bg-[var(--color-bg)] text-[var(--color-text)] font-[var(--font-body)] antialiased scroll-smooth">
+    <AxolotBridge />
+    <slot />
+  </body>
+</html>

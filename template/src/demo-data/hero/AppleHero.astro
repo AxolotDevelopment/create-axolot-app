@@ -1,0 +1,176 @@
+---
+import { fetchFromCms } from '@axolot/sdk';
+
+const siteId = import.meta.env.AXOLOT_SITE_ID;
+let slots: Record<string, string> = {};
+
+try {
+  const pages = await fetchFromCms(`/sites/${siteId}/pages`);
+  if (pages) {
+    const currentPage = pages.find(p => p.slug === Astro.url.pathname) || pages.find(p => p.slug === '/');
+    if (currentPage?.slots) {
+      currentPage.slots.forEach((s: any) => {
+        slots[s.key] = s.value;
+      });
+    }
+  }
+} catch (e) {
+  console.warn(' [Axolot AppleHero] Failed to fetch slots:', e);
+}
+---
+
+<section
+  class="relative min-h-[92vh] flex items-center overflow-hidden bg-transparent px-8 lg:px-20 pt-8 pb-20"
+  data-slot="hero_apple"
+>
+  <div class="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-20 items-center">
+
+    <!-- ── LEFT: Copywriting ────────────────────────────────────────────── -->
+    <div class="space-y-10 hero-text">
+
+      <div>
+        <h1
+          class="text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem] font-black tracking-[-0.04em] leading-[0.9] text-gray-950"
+          data-slot="hero.title"
+          set:html={slots['hero.title'] || "Tu web.<br/><span style=\"color: #FF5A6E;\">Sin límites.</span>"}
+        >
+        </h1>
+      </div>
+
+      <p
+        class="text-lg text-gray-400 font-medium max-w-sm leading-relaxed"
+        data-slot="hero.subtitle"
+        set:html={slots['hero.subtitle'] || "Starter Kit de Astro con todos los bloques listos. Conecta tu proyecto a AxolotCMS y edita con IA desde el día uno."}
+      >
+      </p>
+
+      <div class="flex items-center gap-5">
+        <a
+          href="/editor-demo"
+          data-slot="hero.cta"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-white text-[15px] transition-all duration-300 hover:opacity-90 hover:scale-[1.02] active:scale-[0.98]"
+          style="background-color: #FF5A6E;"
+        >
+          {slots['hero.cta'] || "Probar Editor IA"}
+        </a>
+        <a
+          href="#componentes"
+          class="group inline-flex items-center gap-1.5 text-gray-400 font-semibold text-[15px] hover:text-gray-800 transition-colors"
+        >
+          Ver componentes
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform group-hover:translate-x-0.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Stack tags — minimal -->
+      <div class="flex flex-wrap gap-2">
+        {['Astro 5', 'Tailwind v4', 'TypeScript', 'PostgreSQL', 'Editor IA'].map(tech => (
+          <span class="px-3.5 py-1.5 bg-black/[0.03] rounded-full text-xs font-semibold text-gray-400 border border-black/[0.06]">
+            {tech}
+          </span>
+        ))}
+      </div>
+
+    </div>
+
+    <!-- ── RIGHT: Bento Grid ────────────────────────────────────────────── -->
+    <div class="hero-bento grid grid-cols-12 gap-3">
+
+      <!-- Card A: Blog post — dark, top left, tall -->
+      <div class="col-span-5 row-span-2 bg-gray-950 rounded-[2rem] p-7 flex flex-col justify-between aspect-[4/5] group hover:scale-[1.015] transition-transform duration-500 ease-out">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-5">Blog · Módulo</p>
+          <h3 class="text-[22px] font-black text-white leading-snug tracking-tight">
+            Cómo lanzar<br/>una agencia<br/>en 48 horas.
+          </h3>
+        </div>
+        <div class="space-y-4">
+          <div class="h-px bg-white/10"></div>
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-gray-500 font-medium">5 min de lectura</p>
+            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card B: Product card — top right wide -->
+      <div class="col-span-7 bg-white rounded-[2rem] p-6 border border-black/[0.06] group hover:scale-[1.015] transition-transform duration-500 ease-out">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-4">Tienda · Módulo</p>
+        <div class="aspect-[16/9] bg-gray-50 rounded-2xl mb-5 flex items-center justify-center border border-black/[0.04]">
+          <svg class="w-10 h-10 text-gray-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="font-black text-gray-900 text-[17px] leading-none">Producto demo</p>
+            <p class="text-sm text-gray-400 font-medium mt-1">Conectado a API</p>
+          </div>
+          <p class="text-2xl font-black text-gray-900">€129</p>
+        </div>
+      </div>
+
+      <!-- Card C: Stats — middle right top -->
+      <div class="col-span-4 bg-white rounded-[2rem] p-6 border border-black/[0.06] group hover:scale-[1.015] transition-transform duration-500 ease-out">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-3">Analítica</p>
+        <p class="text-4xl font-black text-gray-950 tracking-tight leading-none">1.4K</p>
+        <p class="text-xs text-gray-400 font-medium mt-1.5">visitas esta semana</p>
+        <!-- Mini bar chart -->
+        <div class="mt-4 flex items-end gap-1 h-9">
+          {[35, 55, 42, 68, 58, 82, 75].map((h, i) => (
+            <div
+              class="flex-1 rounded-sm"
+              style={`height: ${h}%; background-color: ${i === 6 ? '#FF5A6E' : '#E5E7EB'};`}
+            ></div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Card D: Form — middle right bottom -->
+      <div class="col-span-3 bg-white rounded-[2rem] p-5 border border-black/[0.06] group hover:scale-[1.015] transition-transform duration-500 ease-out flex flex-col justify-between">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-4">Formulario</p>
+        <div class="space-y-2">
+          <div class="h-8 bg-gray-50 rounded-xl border border-gray-100 px-3 flex items-center">
+            <span class="text-[11px] text-gray-300 font-medium">Nombre...</span>
+          </div>
+          <div class="h-8 bg-gray-50 rounded-xl border border-gray-100 px-3 flex items-center">
+            <span class="text-[11px] text-gray-300 font-medium">Email...</span>
+          </div>
+          <button class="w-full h-8 rounded-xl text-[12px] font-bold text-white bg-gray-900 hover:bg-gray-700 transition-colors">
+            Enviar
+          </button>
+        </div>
+      </div>
+
+      <!-- Card E: AI Editor banner — full width bottom -->
+      <div class="col-span-12 bg-white rounded-[2rem] px-6 py-5 border border-black/[0.06] flex items-center gap-5 group hover:scale-[1.005] transition-transform duration-500 ease-out">
+        <div class="flex-shrink-0 w-11 h-11 rounded-2xl bg-gray-950 flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-gray-900 text-sm">Editor Visual IA</p>
+          <p class="text-xs text-gray-400 font-medium mt-0.5">Edita cualquier texto o imagen con un prompt. Powered by Gemini.</p>
+        </div>
+        <div class="flex-shrink-0 text-xs font-semibold text-gray-400 hidden sm:block">
+          axolot-core.js
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-text {
+    animation: heroFadeUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  .hero-bento {
+    animation: heroFadeUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 100ms both;
+  }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>

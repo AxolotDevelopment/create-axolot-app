@@ -1,0 +1,70 @@
+---
+/**
+ *  Bento Gallery — Apple Marketing Style
+ * Cuadrícula irregular inspirada en las presentaciones de producto de Apple.
+ */
+
+const items = [
+  {
+    title: "Diseño Visionario",
+    subtitle: "Estética Apple Pro",
+    size: "col-span-2 row-span-2",
+    image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&q=80&w=1400",
+    color: "text-white"
+  },
+  {
+    title: "IA Generativa",
+    subtitle: "Gemini 3 Integration",
+    size: "col-span-1 row-span-1",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
+    color: "text-white"
+  },
+  {
+    title: "Performance",
+    subtitle: "Astro Speed",
+    size: "col-span-1 row-span-1",
+    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
+    color: "text-white"
+  },
+  {
+    title: "Ecosistema",
+    subtitle: "Todo conectado",
+    size: "col-span-2 row-span-1",
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=1400",
+    color: "text-white"
+  }
+];
+---
+
+<section class="py-32 bg-cream">
+  <div class="max-w-[1400px] mx-auto px-8 lg:px-16">
+    
+    <div class="mb-20 space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/[0.03] rounded-full border border-black/[0.06]">
+        <span class="w-1.5 h-1.5 rounded-full" style="background-color: #FF5A6E;"></span>
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest text-gray-500">Componente · Bento Grid</span>
+      </div>
+      <h2 class="text-6xl lg:text-7xl font-black tracking-tighter text-gray-950 leading-none">
+        Organización<br/><span style="color: #FF5A6E;">inteligente.</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 grid-rows-3 gap-6 h-[1000px] md:h-[800px]">
+      {items.map(item => (
+        <div class={`relative rounded-[3rem] overflow-hidden group border border-black/[0.03] ${item.size}`}>
+          <img 
+            src={item.image} 
+            alt={item.title}
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <div class="absolute inset-0 p-10 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
+            <p class="text-xs font-black uppercase tracking-widest text-white/60 mb-2">{item.subtitle}</p>
+            <h3 class="text-3xl font-black text-white tracking-tight">{item.title}</h3>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

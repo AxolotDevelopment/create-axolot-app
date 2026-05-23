@@ -1,0 +1,48 @@
+---
+/**
+ * DemoShowcase.astro — Orquestador del Starter Kit
+ * 
+ * Importa y renderiza todos los bloques demo en orden.
+ * 
+ * 🗑️ Para empezar limpio:
+ *    1. Elimina <DemoShowcase /> de src/pages/index.astro
+ *    2. Borra esta carpeta entera: src/demo-data/
+ *    Listo. El proyecto queda limpio.
+ */
+
+// ── BLOQUES UI & IA ───────────────────────────────────────────────
+import AiChat from './blocks/AiChat.astro';
+import ParallaxStory from './blocks/ParallaxStory.astro';
+import FeatureSlider from './features/FeatureSlider.astro';
+import MagneticButtons from './blocks/MagneticButtons.astro';
+
+// ── MÓDULOS CMS ──────────────────────────────────────────────────
+import ProductGrid from './shop/ProductGrid.astro';
+import LiveStats from './blocks/LiveStats.astro';
+import SmartBooking from './blocks/SmartBooking.astro';
+
+// ── FOOTER & CTA (Próximamente) ──────────────────────────────────
+// import PricingTable from './blocks/PricingTable.astro';
+// import CtaFinal     from './blocks/CtaFinal.astro';
+---
+
+<!-- 1 · IA · Chat on-site (Interacción nativa) -->
+<AiChat />
+
+<!-- 2 · FRONTEND · Storytelling con scroll -->
+<ParallaxStory />
+
+<!-- 3 · UI · Slider de módulos con navegación premium -->
+<FeatureSlider />
+
+<!-- 4 · MÓDULO SHOP · Productos dinámicos desde API -->
+<ProductGrid />
+
+<!-- 5 · INTERACCIONES · Botones magnéticos premium -->
+<MagneticButtons />
+
+<!-- 6 · MÓDULO ANALYTICS · Contadores animados en tiempo real -->
+<LiveStats />
+
+<!-- 7 · MÓDULO BOOKINGS · Calendario inteligente de reservas -->
+<SmartBooking />

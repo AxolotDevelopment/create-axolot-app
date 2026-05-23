@@ -1,0 +1,124 @@
+---
+/**
+ *  Live Stats — Apple Analytics Edition
+ * Dashboards en tiempo real con estética premium oscura y acentos Coral Red.
+ */
+---
+
+<section class="py-32 bg-gray-950 border-y border-white/[0.05]" id="stats-demo">
+  <div class="max-w-[1400px] mx-auto px-8 lg:px-16">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
+      
+      <!-- Copy -->
+      <div class="space-y-10 order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/[0.05] rounded-full border border-white/[0.08]">
+          <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: #FF5A6E;"></span>
+          <span class="text-xs font-bold text-white/50 uppercase tracking-widest">Módulo · Live Analytics</span>
+        </div>
+        
+        <h2 class="text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.9]">
+          Datos que<br/><span style="color: #FF5A6E;">cobran vida.</span>
+        </h2>
+        
+        <p class="text-xl text-gray-500 font-medium leading-relaxed max-w-lg">
+          No leas informes, observa el pulso de tu negocio. Axolot procesa cada clic, cada venta y cada interacción al instante.
+        </p>
+
+        <div class="grid grid-cols-2 gap-12 pt-6">
+          <div class="space-y-2">
+            <p class="text-4xl font-black text-white tabular-nums tracking-tighter">99.9%</p>
+            <p class="text-[10px] font-black text-gray-600 uppercase tracking-widest">Uptime Garantizado</p>
+          </div>
+          <div class="space-y-2">
+            <p class="text-4xl font-black text-[#FF5A6E] tabular-nums tracking-tighter">0.1s</p>
+            <p class="text-[10px] font-black text-gray-600 uppercase tracking-widest">Latencia Media</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Visual -->
+      <div class="grid grid-cols-2 gap-6 order-1 lg:order-2">
+        
+        {/* Main Card */}
+        <div class="col-span-2 bg-white/[0.03] border border-white/[0.08] rounded-[3rem] p-12 relative overflow-hidden group">
+          <div class="relative z-10 space-y-2">
+            <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest">Ingresos Totales</p>
+            <div class="flex items-baseline gap-2">
+              <span class="text-6xl font-black text-white tabular-nums tracking-tighter stat-value" data-target="84250">0</span>
+              <span class="text-2xl font-black text-gray-600">€</span>
+            </div>
+            <p class="text-[#FF5A6E] font-bold text-sm">+32% este mes</p>
+          </div>
+          
+          {/* Chart Mockup */}
+          <div class="absolute bottom-0 right-0 left-0 h-40 flex items-end gap-1 px-4 opacity-30">
+            {[40, 60, 45, 90, 65, 80, 50, 100, 70, 85, 40, 95].map(h => (
+              <div class="flex-1 bg-white/10 rounded-t-lg transition-all duration-1000 group-hover:bg-[#FF5A6E]/40" style={`height: ${h}%`}></div>
+            ))}
+          </div>
+        </div>
+
+        {/* Small Cards */}
+        <div class="bg-white/[0.03] border border-white/[0.08] rounded-[3rem] p-10 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-[#FF5A6E]/10 flex items-center justify-center text-xl">⚡</div>
+          <div class="space-y-1">
+            <p class="text-4xl font-black text-white tabular-nums tracking-tighter stat-value" data-target="1240">0</p>
+            <p class="text-[10px] font-black text-gray-600 uppercase tracking-widest">Visitas Hoy</p>
+          </div>
+        </div>
+
+        <div class="bg-white/[0.03] border border-white/[0.08] rounded-[3rem] p-10 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-xl">👤</div>
+          <div class="space-y-1">
+            <p class="text-4xl font-black text-white tabular-nums tracking-tighter stat-value" data-target="48">0</p>
+            <p class="text-[10px] font-black text-gray-600 uppercase tracking-widest">Activos Ahora</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function initStats() {
+    const stats = document.querySelectorAll('.stat-value');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateValue(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    stats.forEach(s => observer.observe(s));
+
+    function animateValue(el: HTMLElement) {
+      const target = parseInt(el.getAttribute('data-target') || '0');
+      const duration = 2500;
+      let startTime: number | null = null;
+
+      function step(timestamp: number) {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const current = Math.floor(progress * target);
+        
+        el.textContent = current.toLocaleString();
+        
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    }
+  }
+
+  initStats();
+  document.addEventListener('astro:after-swap', initStats);
+</script>

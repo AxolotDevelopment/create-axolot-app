@@ -1,0 +1,114 @@
+---
+/**
+ *  Smart Booking — Apple Service Edition (Pro)
+ * Rediseño premium con fondo crema (#FAF9F6) e interfaz de alta fidelidad.
+ */
+
+const days = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+const timeSlots = ['09:00', '10:30', '12:00', '14:30', '16:00', '17:30'];
+---
+
+<section class="py-32 bg-cream" id="booking-demo">
+  <div class="max-w-[1400px] mx-auto px-8 lg:px-16">
+    
+    <div class="flex flex-col lg:flex-row gap-24 items-center">
+      
+      <!-- Copy Content -->
+      <div class="lg:w-2/5 space-y-10">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/[0.03] rounded-full border border-black/[0.06]">
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: #FF5A6E;"></span>
+          <span class="text-xs font-bold text-gray-400 uppercase tracking-widest text-gray-500">Módulo · Smart Bookings</span>
+        </div>
+        
+        <h2 class="text-7xl lg:text-8xl font-black tracking-tighter text-gray-950 leading-[0.85]">
+          Agenda tu<br/><span style="color: #FF5A6E;">éxito.</span>
+        </h2>
+        
+        <p class="text-xl text-gray-400 font-medium leading-relaxed max-w-md">
+          Un sistema de reservas que trabaja por ti 24/7. Sincronización nativa, recordatorios inteligentes y una interfaz que enamora.
+        </p>
+
+        <div class="space-y-6 pt-4">
+          <div class="flex items-center gap-5 group">
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-xl shadow-sm border border-black/[0.03] transition-transform group-hover:scale-110">📅</div>
+            <p class="text-sm font-bold text-gray-600">Sincronización nativa con Calendars</p>
+          </div>
+          <div class="flex items-center gap-5 group">
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-xl shadow-sm border border-black/[0.03] transition-transform group-hover:scale-110">💳</div>
+            <p class="text-sm font-bold text-gray-600">Pasarela de pagos 100% segura</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pro Booking Widget -->
+      <div class="flex-1 w-full bg-white rounded-[4rem] p-4 lg:p-12 shadow-2xl shadow-black/5 border border-black/[0.02] relative overflow-hidden">
+        
+        {/* Subtle background glow */}
+        <div class="absolute -top-32 -right-32 w-80 h-80 bg-[#FF5A6E]/5 blur-[100px] rounded-full"></div>
+
+        <div class="relative z-10 bg-[#F5F5F7] rounded-[3rem] overflow-hidden flex flex-col md:flex-row min-h-[580px] shadow-inner border border-black/[0.03]">
+          
+          <!-- Calendar Section -->
+          <div class="flex-1 p-10 lg:p-14 bg-white">
+            <div class="flex items-center justify-between mb-12">
+              <div>
+                <h3 class="text-2xl font-black text-gray-950 tracking-tight">Mayo 2026</h3>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Selecciona una fecha</p>
+              </div>
+              <div class="flex gap-2">
+                <button class="w-11 h-11 rounded-full hover:bg-gray-50 flex items-center justify-center border border-black/[0.05] transition-colors">←</button>
+                <button class="w-11 h-11 rounded-full hover:bg-gray-50 flex items-center justify-center border border-black/[0.05] transition-colors">→</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-4 mb-6">
+              {days.map(d => <span class="text-[10px] font-black uppercase text-gray-300 text-center tracking-[0.2em]">{d}</span>)}
+            </div>
+
+            <div class="grid grid-cols-7 gap-4">
+              {Array.from({length: 31}).map((_, i) => {
+                const day = i + 1;
+                const isSelected = day === 15;
+                const isAvailable = [14, 15, 16, 17, 21, 22, 28, 29].includes(day);
+                return (
+                  <button 
+                    class={`aspect-square rounded-2xl text-sm font-black flex items-center justify-center transition-all duration-500 relative group/day
+                      ${isSelected ? 'bg-[#FF5A6E] text-white shadow-2xl shadow-[#FF5A6E]/40 scale-110 z-10' : 
+                        isAvailable ? 'hover:bg-gray-950 hover:text-white border border-black/[0.03] text-gray-950' : 'text-gray-200 cursor-not-allowed opacity-40'}`}
+                  >
+                    {day}
+                    {isAvailable && !isSelected && <span class="absolute bottom-2 w-1 h-1 rounded-full bg-[#FF5A6E] opacity-50 group-hover/day:bg-white"></span>}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <!-- Time Slots Section -->
+          <div class="w-full md:w-80 p-10 lg:p-14 flex flex-col justify-between">
+            <div>
+              <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-10">Slots Disponibles</h4>
+              <div class="space-y-3 max-h-[280px] overflow-y-auto no-scrollbar">
+                {timeSlots.map(time => (
+                  <button class="w-full py-4 px-6 rounded-2xl bg-white border border-black/[0.03] text-sm font-black text-gray-950 hover:bg-gray-950 hover:text-white transition-all duration-300 shadow-sm">
+                    {time}
+                  </button>
+                ))}
+              </div>
+            </div>
+            
+            <div class="pt-10">
+              <button class="w-full py-5 rounded-[2rem] bg-gray-950 text-white text-sm font-black hover:bg-[#FF5A6E] transition-all duration-500 shadow-xl shadow-black/10">
+                Confirmar Cita
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

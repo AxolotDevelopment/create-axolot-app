@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../demo-data/shop/ProductCard.astro';
+import { fetchFromCms } from '@axolot/sdk';
+
+const siteId = import.meta.env.AXOLOT_SITE_ID;
+const json = await fetchFromCms(`/shop/${siteId}/products`);
+const products = json?.data || json || [];
+---
+
+<Layout title="Tienda">
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+    <div class="mb-12">
+      <h1 class="text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter">Explora nuestra colección</h1>
+      <p class="text-xl text-gray-500 max-w-2xl leading-relaxed">Descubre productos seleccionados con la máxima calidad y un diseño excepcional.</p>
+    </div>
+
+    {products.length > 0 ? (
+      <div class="grid grid-cols-1 gap-y-12 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-10">
+        {products.map((product: any) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    ) : (
+      <div class="flex flex-col items-center justify-center py-32 border-2 border-dashed border-gray-100 rounded-[3rem] bg-gray-50/50">
+        <div class="p-6 rounded-full bg-white shadow-xl shadow-gray-100 mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-300"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">No hay productos disponibles</h3>
+        <p class="text-gray-500">Estamos preparando nuevas sorpresas. ¡Vuelve pronto!</p>
+      </div>
+    )}
+  </main>
+</Layout>

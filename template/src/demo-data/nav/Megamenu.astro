@@ -1,0 +1,111 @@
+---
+/**
+ *  Apple-Style Megamenu (Demo Data)
+ * A premium dropdown menu with categories, icons, and a featured section.
+ */
+interface NavCategory {
+  title: string;
+  items: {
+    label: string;
+    description: string;
+    href: string;
+    icon: string;
+  }[];
+}
+
+const categories: NavCategory[] = [
+  {
+    title: "Librería de Bloques",
+    items: [
+      { 
+        label: "Heros & Portadas", 
+        description: "Diseños Apple-style de alto impacto.", 
+        href: "#hero-gallery", 
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>`
+      },
+      { 
+        label: "Sliders & Galerías", 
+        description: "Componentes interactivos y fluidos.", 
+        href: "/sliders-y-galerias", 
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="m9 18 6-6-6-6"/></svg>`
+      },
+      { 
+        label: "Secciones de Contenido", 
+        description: "Grillas, testimonios y servicios.", 
+        href: "#content-blocks", 
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>`
+      }
+    ]
+  },
+  {
+    title: "Módulos de Datos",
+    items: [
+      { 
+        label: "Conexión Tienda", 
+        description: "Fetching de productos desde la API.", 
+        href: "#tienda-api", 
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`
+      },
+      { 
+        label: "Blog Dinámico", 
+        description: "Renderizado de artículos vía CMS.", 
+        href: "/blog", 
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16L4 22Z"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`
+      },
+      { 
+        label: "Captación de Leads", 
+        description: "Formularios directos a la base de datos.", 
+        href: "#forms", 
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`
+      }
+    ]
+  }
+];
+---
+
+<div class="absolute top-full left-0 w-full bg-white/98 backdrop-blur-xl border-b border-gray-100 shadow-2xl opacity-0 translate-y-[-10px] invisible group-hover:opacity-100 group-hover:translate-y-0 group-hover:visible transition-all duration-300 z-50">
+  <div class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-12 gap-12">
+    
+    {/* Categories */}
+    <div class="col-span-8 grid grid-cols-2 gap-12">
+      {categories.map(cat => (
+        <div class="space-y-6">
+          <h3 class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">{cat.title}</h3>
+          <div class="space-y-6">
+            {cat.items.map(item => (
+              <a href={item.href} class="group/item flex items-start gap-4 p-4 -m-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <div class="w-12 h-12 flex-shrink-0 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover/item:bg-blue-50 group-hover/item:text-blue-600 transition-colors">
+                  <Fragment set:html={item.icon} />
+                </div>
+                <div>
+                  <div class="text-[15px] font-black text-gray-900 mb-1 flex items-center gap-2">
+                    {item.label}
+                    <span class="opacity-0 -translate-x-2 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-blue-600">→</span>
+                  </div>
+                  <p class="text-sm text-gray-400 font-medium leading-snug">{item.description}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* Featured Card */}
+    <div class="col-span-4">
+      <div class="bg-gray-900 rounded-[2rem] p-8 h-full flex flex-col justify-between text-white relative overflow-hidden group/card">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 blur-[60px] rounded-full -mr-10 -mt-10"></div>
+        <div class="space-y-2 relative">
+          <span class="inline-block px-3 py-1 bg-blue-600 rounded-full text-[9px] font-black uppercase tracking-wider">Nuevo</span>
+          <h4 class="text-2xl font-black tracking-tight leading-tight">Axolot AI v2.0 disponible.</h4>
+          <p class="text-sm text-gray-400 font-medium">Automatiza el despliegue de landing pages en segundos.</p>
+        </div>
+        <a href="#" class="relative inline-flex items-center gap-2 text-sm font-bold text-white hover:text-blue-400 transition-colors">
+          Ver novedades 
+          <span class="transition-transform group-hover/card:translate-x-1">→</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

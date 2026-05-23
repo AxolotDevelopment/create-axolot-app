@@ -1,0 +1,27 @@
+{
+  "name": "@axolot/site-template",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:vives": "cross-env AXOLOT_SITE_ID=c18812c0-398a-43fd-b626-ece414716ed4 astro dev",
+    "dev:torres": "cross-env AXOLOT_SITE_ID=1fc55b93-e41e-4995-8ef2-fccd095b25ea astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:dry": "node scripts/deploy.mjs --dry-run"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "astro": "^6.2.1",
+    "tailwindcss": "^4.2.4",
+    "@axolot-ai/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}

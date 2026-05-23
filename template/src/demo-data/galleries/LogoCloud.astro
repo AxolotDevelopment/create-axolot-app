@@ -1,0 +1,45 @@
+---
+/**
+ *  Logo Cloud — Brand Marquee
+ * Carrusel infinito de logos con estética minimalista y fondo crema.
+ */
+
+const logos = [
+  "Apple", "Microsoft", "Google", "Amazon", "Meta", "Tesla", "Netflix", "Adobe"
+];
+---
+
+<section class="py-24 bg-cream overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-8 lg:px-16 mb-12 flex justify-center">
+    <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/[0.03] rounded-full border border-black/[0.06]">
+      <span class="w-1.5 h-1.5 rounded-full" style="background-color: #FF5A6E;"></span>
+      <span class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Trusted by Global Brands</span>
+    </div>
+  </div>
+
+  <div class="relative flex overflow-hidden group">
+    <div class="flex animate-marquee group-hover:pause gap-20 py-4">
+      {[...logos, ...logos, ...logos].map(logo => (
+        <div class="flex-shrink-0 flex items-center justify-center">
+          <span class="text-4xl font-black text-gray-200 hover:text-[#FF5A6E] transition-colors cursor-default grayscale hover:grayscale-0">
+            {logo}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.33%); }
+  }
+  .animate-marquee {
+    display: flex;
+    animation: marquee 30s linear infinite;
+  }
+  .pause {
+    animation-play-state: paused;
+  }
+</style>

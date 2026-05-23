@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Paleta Axolot Agency ─────────────────────────────────────────── */
+  --color-axolot-blue: #FF5A6E;
+  --color-axolot-blue-hover: #E04455;
+  --color-axolot-blue-light: #FFECEE;
+  --color-axolot-navy: #1A1A2E;
+  
+  /* ── Surface / Background ───────────────────────────────────────────*/
+  --color-cream: #FAF9F6;
+  --color-surface-secondary: #F5F7F9;
+  --color-border-light: rgba(0, 0, 0, 0.04);
+
+  /* ── Radius ─────────────────────────────────────────────────────────*/
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-apple: 2.5rem;
+
+  /* ── Shadows ────────────────────────────────────────────────────────*/
+  --shadow-apple: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow-luxury: 0 20px 60px -12px rgb(0 0 0 / 0.12);
+}
+
+/* ── Custom Utilities ────────────────────────────────────────────────── */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────*/
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,35 @@
+---
+interface Props {
+  slotKey: string;
+  defaultValue?: string;
+  siteId?: string;
+}
+
+const { slotKey, defaultValue = "", siteId } = Astro.props;
+
+// 1. Obtener datos por servidor (SSR)
+// En producción, siteId vendría de una variable de entorno o config
+const AXOLOT_SITE_ID = siteId || import.meta.env.AXOLOT_SITE_ID;
+const API_URL = (import.meta.env.AXOLOT_API_URL || 'http://localhost:3001/api/v1').replace(/\/api\/v1$/, '');
+
+let slotValue = defaultValue;
+
+try {
+  const res = await fetch(`${API_URL}/api/v1/sites/${AXOLOT_SITE_ID}/pages`);
+  const pages = await res.json();
+  const currentPage = pages.find(p => p.slug === Astro.url.pathname) || pages.find(p => p.slug === '/');
+  
+  if (currentPage?.slots) {
+    const slot = currentPage.slots.find(s => s.key === slotKey);
+    if (slot?.value) {
+      slotValue = slot.value;
+    }
+  }
+} catch (err) {
+  console.error(` [Astro SSR] Error cargando slot ${slotKey}:`, err);
+}
+---
+
+<div data-slot={slotKey} style="display: contents;">
+  <Fragment set:html={slotValue} />
+</div>

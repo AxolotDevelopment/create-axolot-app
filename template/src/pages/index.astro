@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/core/Nav.astro';
+import Footer from '../components/core/Footer.astro';
+
+// ── Demo Components ────────────────────────────────────────────────
+import AppleHero from '../demo-data/hero/AppleHero.astro';
+import DemoShowcase from '../demo-data/DemoShowcase.astro';
+// ──────────────────────────────────────────────────────────────────
+---
+
+<Layout title="Axolot Starter Kit — Construye cualquier web con Astro + IA">
+  <Nav 
+    items={[
+      { label: 'Componentes', href: '#ai-chat' },
+      { label: 'Vistas Demo', href: '#demos' },
+      { label: 'Guía de Inicio', href: '#guia' },
+      { label: 'Docs', href: 'https://docs.axolot.io' }
+    ]}
+    ctaLabel="Probar Editor IA"
+    ctaHref="/editor-demo"
+  />
+
+  <main>
+    <AppleHero />
+    <DemoShowcase />
+  </main>
+
+  <Footer />
+</Layout>

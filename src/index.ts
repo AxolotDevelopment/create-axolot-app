@@ -87,12 +87,12 @@ async function run() {
       const pkgContent = JSON.parse(readFileSync(packageJsonPath, 'utf-8'));
       pkgContent.name = basename(targetPath).toLowerCase().replace(/[^a-z0-9-]/g, '-');
       pkgContent.version = '0.1.0';
-      
+
       // Update @axolot-ai/sdk from workspace dependency to NPM package version
       if (pkgContent.dependencies && pkgContent.dependencies['@axolot-ai/sdk']) {
-        pkgContent.dependencies['@axolot-ai/sdk'] = '^0.0.2';
+        pkgContent.dependencies['@axolot-ai/sdk'] = '^0.0.3';
       }
-      
+
       writeFileSync(packageJsonPath, JSON.stringify(pkgContent, null, 2), 'utf-8');
     }
 

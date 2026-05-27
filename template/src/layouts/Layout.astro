@@ -15,6 +15,7 @@ const { title, description, ogImage } = Astro.props
 
 const siteId = import.meta.env.AXOLOT_SITE_ID;
 const apiUrl = import.meta.env.AXOLOT_API_URL || 'http://localhost:3001/api/v1';
+const apiToken = import.meta.env.AXOLOT_API_TOKEN;
 
 // In production/dev: fetch from API
 let tokens = {
@@ -28,16 +29,47 @@ let tokens = {
   borderRadius: '8px',
 };
 
+let pageSeo = {
+  metaTitle: title,
+  metaDescription: description || '',
+  schemaMarkup: null as any
+};
+
+// Normalize path to slug (e.g. / or /sliders-y-galerias)
+let currentSlug = Astro.url.pathname;
+if (currentSlug.length > 1 && currentSlug.endsWith('/')) {
+  currentSlug = currentSlug.slice(0, -1);
+}
+
 try {
   if (siteId) {
+    // 1. Fetch design tokens
     const res = await fetch(`${apiUrl}/sites/${siteId}`);
     const site = await res.json();
     if (site?.designTokens) {
       tokens = { ...tokens, ...site.designTokens };
     }
+
+    // 2. Fetch pages to extract dynamic SEO and Schema
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (apiToken) {
+      headers['Authorization'] = `Bearer ${apiToken}`;
+    }
+    const pagesRes = await fetch(`${apiUrl}/sites/${siteId}/pages`, { headers });
+    if (pagesRes.ok) {
+      const pages = await pagesRes.json();
+      if (Array.isArray(pages)) {
+        const currentPage = pages.find((p: any) => p.slug === currentSlug);
+        if (currentPage) {
+          pageSeo.metaTitle = currentPage.metaTitle || currentPage.title || pageSeo.metaTitle;
+          pageSeo.metaDescription = currentPage.metaDescription || pageSeo.metaDescription;
+          pageSeo.schemaMarkup = currentPage.schemaMarkup || null;
+        }
+      }
+    }
   }
 } catch (e) {
-  console.warn(' [Axolot] Failed to fetch design tokens, using defaults.', e);
+  console.warn(' [Axolot] Failed to fetch design tokens or SEO metadata from CMS, using defaults.', e);
 }
 
 const siteUrl = import.meta.env.SITE_URL ?? ''
@@ -51,12 +83,12 @@ const siteName = import.meta.env.SITE_NAME ?? ''
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content="AxolotCMS" />
 
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{pageSeo.metaTitle}</title>
+    {pageSeo.metaDescription && <meta name="description" content={pageSeo.metaDescription} />}
 
     <!-- Open Graph -->
-    <meta property="og:title" content={title} />
-    {description && <meta property="og:description" content={description} />}
+    <meta property="og:title" content={pageSeo.metaTitle} />
+    {pageSeo.metaDescription && <meta property="og:description" content={pageSeo.metaDescription} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta property="og:type" content="website" />
     {siteUrl && <meta property="og:url" content={siteUrl} />}
@@ -64,6 +96,11 @@ const siteName = import.meta.env.SITE_NAME ?? ''
 
     <!-- Canonical -->
     {siteUrl && <link rel="canonical" href={siteUrl} />}
+
+    <!-- Schema.org JSON-LD structured data -->
+    {pageSeo.schemaMarkup && (
+      <script type="application/ld+json" set:html={JSON.stringify(pageSeo.schemaMarkup)} />
+    )}
 
     <!-- Google Fonts — loaded from design tokens -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

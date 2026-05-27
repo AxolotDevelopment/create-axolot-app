@@ -90,7 +90,7 @@ async function run() {
 
       // Update @axolot-ai/sdk from workspace dependency to NPM package version
       if (pkgContent.dependencies && pkgContent.dependencies['@axolot-ai/sdk']) {
-        pkgContent.dependencies['@axolot-ai/sdk'] = '^0.0.3';
+        pkgContent.dependencies['@axolot-ai/sdk'] = '^0.0.4';
       }
 
       writeFileSync(packageJsonPath, JSON.stringify(pkgContent, null, 2), 'utf-8');

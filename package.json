@@ -2,7 +2,7 @@
   "name": "create-axolot-app",
   "version": "0.0.1",
   "type": "module",
-  "description": "Scaffold a new Astro project connected to Axolot CMS",
+  "description": "Official interactive CLI project generator for Axolot CMS. Scaffold an AI-native visual editing Astro site connected to local WebSocket dev tunnels in seconds.",
   "bin": {
     "create-axolot-app": "./dist/index.js"
   },
@@ -17,10 +17,14 @@
   "keywords": [
     "astro",
     "cms",
+    "headless-cms",
+    "visual-editor",
+    "create-astro-app",
     "axolot",
-    "create-app",
-    "scaffold",
-    "generator"
+    "scaffolding",
+    "developer-tools",
+    "cli",
+    "ai-native"
   ],
   "author": "Axolot Development",
   "license": "MIT",
